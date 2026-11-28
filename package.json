@@ -19,9 +19,12 @@
     "cli:pack": "npm --prefix cli run pack:cli",
     "cli:publish": "npm --prefix cli run publish:cli",
     "clean:release": "rimraf release",
+    "clean:release:bun": "bunx rimraf release",
     "copy:release": "node scripts/copy-release.js",
+    "copy:release:bun": "bun scripts/copy-release.js",
     "release": "npm run clean:release && npm run build && npm run copy:release",
-    "build:standalone": "next build && rimraf standalone && node scripts/standalone.js"
+    "release:bun": "bun run clean:release:bun && bun run build:bun && bun run copy:release:bun",
+    "build:standalone:bun": "bun --bun next build && bunx rimraf standalone && bun scripts/standalone.js"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
